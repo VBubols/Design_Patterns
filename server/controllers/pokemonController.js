@@ -1,4 +1,4 @@
-import salvarPokemon from "../models/pokemonModel.js";
+import { salvarPokemon, getAllPokemonInDataBase } from "../models/pokemonModel.js";
 
 const postPokemon = async function (req, res) {
   const { nome, elemento } = req.body;
@@ -14,4 +14,16 @@ const postPokemon = async function (req, res) {
   }
 };
 
-export default postPokemon;
+const getAllPokemon = async function (req, res){
+    try{
+        const allPokemon = await getAllPokemonInDataBase();
+        
+        return  res.status(200).json({mensagem : 'Registros retornaram com sucesso', Resultado : allPokemon });
+
+    }catch(error){
+        console.error('Erro ao buscar pokemons: ', error.message); //para fins de debug
+        return res.status(500).json( { erro: error.message });
+    };
+};
+
+export {postPokemon, getAllPokemon};

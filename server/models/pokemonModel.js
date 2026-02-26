@@ -11,4 +11,14 @@ const salvarPokemon = async function (nome_pokemon, elemento_pokemon) {
   return data;
 };
 
-export default salvarPokemon;
+const getAllPokemonInDataBase = async function(){
+    const { data, error } = await supabase
+        .from('pokemon')
+        .select('*')
+    if(error) {
+        throw new Error('Falha ao fazer consulta: ' + error.message);
+    }
+    return data;
+};
+
+export  {salvarPokemon, getAllPokemonInDataBase} ;

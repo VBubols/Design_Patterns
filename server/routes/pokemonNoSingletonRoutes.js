@@ -1,7 +1,11 @@
 import express from "express";
 const router = express.Router();
-import postPokemonNoSingleton from "../controllers/pokemonNoSingletonController.js";
+import { getAllPokemonNoSingleton, postPokemonNoSingleton } from "../controllers/pokemonNoSingletonController.js";
 
-const pokemonNoSingletonRouter = router.post("/post", postPokemonNoSingleton);
+router.post("/post", postPokemonNoSingleton);
+
+router.get("/get", getAllPokemonNoSingleton);
+
+const pokemonNoSingletonRouter = router;
 
 export default pokemonNoSingletonRouter;
