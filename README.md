@@ -1,2 +1,2 @@
 # Design_Patterns
-Repositório para trabalho de Desing Patterns
+Repositório para trabalho de Design Patterns
